@@ -5,14 +5,12 @@ import {
   Boxes,
   Braces,
   Check,
-  ChevronRight,
   Code2,
   Cpu,
   Globe2,
   Network,
   ShieldCheck,
   Sparkles,
-  Terminal,
   Workflow,
 } from "lucide-react";
 import TechOrb from "@/components/tech-orb";
@@ -39,12 +37,23 @@ const projects = [
   },
   {
     id: "03",
-    label: "WEB & EXPERIÊNCIAS",
-    title: "Sites empresariais",
-    desc: "Presença digital sob medida para empresas, com interfaces responsivas, identidade visual e foco em comunicação clara.",
-    tags: ["Next.js", "Web", "UI"],
+    label: "DESENVOLVIMENTO WEB",
+    title: "Centauro Arqueria",
+    desc: "Desenvolvimento de um site institucional para o clube de arqueria, com interface responsiva, apresentação dos treinos, galeria de imagens e canais de contato.",
+    tags: ["Next.js", "React", "TypeScript"],
     theme: "web",
-    image: "/projects/sites.png",
+    image: "/projects/centauro.png",
+    url: "https://centauro-arquearia.vercel.app",
+  },
+  {
+    id: "04",
+    label: "MANUTENÇÃO WEB",
+    title: "Arrais Engenharia",
+    desc: "Atualização do conteúdo visual do site institucional da empresa, com substituição de imagens utilizando WordPress.",
+    tags: ["WordPress", "CMS", "Gestão de conteúdo"],
+    theme: "web",
+    image: "/projects/arrais.png",
+    url: "", // Insira aqui o endereço confirmado da Arrais Engenharia.
   },
 ];
 
@@ -74,7 +83,7 @@ const services = [
 const stacks = [
   {
     label: "DESENVOLVIMENTO",
-    items: ["Python", "TypeScript", "Next.js", "React", "SQL", "PySide6"],
+    items: ["Python", "TypeScript", "Next.js", "React", "SQL", "PySide6", "WordPress"],
   },
   {
     label: "INFRAESTRUTURA",
@@ -195,30 +204,51 @@ export default function Home() {
 
         <div className="projects-grid">
           {projects.map((project) => (
-            <article className={`project-card project-${project.theme}`} key={project.id}>
+            <article
+              className={`project-card project-${project.theme}`}
+              key={project.id}
+            >
               <div className="project-visual">
                 <img
                   src={project.image}
                   className="project-image"
-                  alt={`Ilustração conceitual da interface de ${project.title}`}
+                  alt={project.theme === "web" ? `Página inicial de ${project.title}` : `Ilustração de ${project.title}`}
                   loading="lazy"
                 />
-                <div className="project-number">{project.id} / 03</div>
+
+                <div className="project-number">
+                  {project.id} / {String(projects.length).padStart(2, "0")}
+                </div>
               </div>
+
               <div className="project-meta">
                 <span>{project.label}</span>
                 <span>
-                  <Sparkles size={14} /> PROJETO REAL
+                  <Sparkles size={14} /> {project.id === "04" ? "CONTRIBUIÇÃO REAL" : "PROJETO REAL"}
                 </span>
               </div>
+
               <div className="project-info">
                 <h3>{project.title}</h3>
+
                 <p>{project.desc}</p>
+
                 <div className="project-tags">
                   {project.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
+
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                  >
+                    Visitar site <ArrowUpRight size={16} />
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -226,8 +256,8 @@ export default function Home() {
 
         <div className="section-end-note">
           <span>
-            <Check size={14} /> Projetos desenvolvidos por mim. As imagens são
-            ilustrações conceituais das interfaces.
+            <Check size={14} /> Projetos e contribuições realizados por mim. As imagens dos softwares são
+            ilustrações conceituais; as dos sites são capturas das páginas iniciais.
           </span>
         </div>
       </section>
